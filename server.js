@@ -1,5 +1,7 @@
-require('dotenv').config();
-const app = require('./src/app');
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config();
+  
+}const app = require('./src/app');
 const { probarConexionDB } = require('./src/config/db');
 
 const requiredEnv = ['PORT', 'DB_HOST', 'DB_USER', 'DB_NAME', 'JWT_SECRET'];
