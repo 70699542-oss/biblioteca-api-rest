@@ -7,6 +7,8 @@ const pool = mysql.createPool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME,
+  allowPublicKeyRetrieval: true,
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
@@ -16,7 +18,7 @@ const probarConexionDB = async () => {
   const connection = await pool.getConnection();
   try {
     await connection.ping();
-    console.log(`✅ Conectado exitosamente a MySQL (${process.env.DB_NAME})`);
+    console.log(`Conectado exitosamente a MySQL (${process.env.DB_NAME})`);
   } finally {
     connection.release();
   }
